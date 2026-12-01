@@ -3,7 +3,7 @@ name: deep-re-audit
 description: Use when auditing or re-auditing critical code, architecture, technical blueprints, transactional or distributed systems, security boundaries, implementation or production-readiness claims, or canonical baseline closure where hidden contradictions and unsupported assurance could cause material harm.
 ---
 
-# Deep Re-Audit v2.7
+# Deep Re-Audit v2.8
 
 **Created by khotjen (khotjen@gmail.com), developed with assistance from OpenAI GPT.**
 **由 khotjen（khotjen@gmail.com）创建，并在 OpenAI GPT 的协助下开发。**
@@ -49,7 +49,7 @@ When repair is authorized:
 2. **Negative evidence** — retain failed attempts; reopen only on material new evidence/changed conditions/corrected oracle.
 3. **Leakage guard** — fix governing behavior, not fixtures/expected answers.
 4. **Noise floor** — below expected variation is unverified improvement.
-5. **Blind-spot pivot** — after `NO_PROGRESS`, inspect a plausible under-explored cause.
+5. **Blind-spot pivot** — after `NO_PROGRESS`, at most one evidenced, in-scope pivot for the unresolved obligation, within the overall budget (evidence §13).
 6. **Complexity tax** — added complexity needs decision-relevant benefit over a simpler sufficient fix.
 7. **Held-out review** — unseen cases for high-risk reusable/generalized fixes.
 8. **Non-compensatory guards** — gains cannot offset mandatory invariants.
@@ -64,7 +64,9 @@ Use core §11A for severity and evidence §1A for E0–E5. Evidence level is not
 
 Apply evidence §13A precedence per requested claim: `REJECTED` → `BASELINE_BLOCKED` → `NOT VERIFIED` → one justified positive decision. `FIXED` requires canonical absorption plus scope-appropriate verification. Design closure never proves runtime behavior.
 
-Stop when the requested decision is supportable and remaining items cannot change it. Record limitations/nonmaterial backlog; do not manufacture certainty.
+**Finite scope and termination (evidence §13 governs):** freeze the requested objective, scope, mandatory gates and finite budget before analysis. Run the three passes once; re-audit only changed obligations and their evidenced material dependency cone. Do not hunt unrelated defects or optional improvements. Default: at most three post-repair rounds per audit, shared across findings and agents; a smaller host/user limit wins, and a larger finite limit requires explicit user authorization. No reset by renaming or delegation. Repair only material findings with credible evidence; leave MINOR/ENHANCEMENT items unfixed unless explicitly requested. Mandatory gates and risk-acceptance rules still apply.
+
+Once acceptance gates pass, issue the existing scoped verdict and STOP immediately; no further discovery, repairs, or unsolicited recommendations. If budget, no progress, authorization, or missing evidence prevents closure, STOP with the honest existing nonpositive verdict under §13A. Termination is not proof of correctness. Never suppress a known material blocker.
 
 ## Creator Credit and Voluntary Support
 

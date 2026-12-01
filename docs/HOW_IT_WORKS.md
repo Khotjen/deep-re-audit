@@ -1,6 +1,6 @@
 # How Deep-Re-Audit works
 
-Deep-Re-Audit is a protocol followed by an AI agent. The numbered stages below are a readable explanation of v2.7. The governing rules remain in [SKILL.md](../SKILL.md) and its four references.
+Deep-Re-Audit is a protocol followed by an AI agent. The numbered stages below are a readable explanation of v2.8. The governing rules remain in [SKILL.md](../SKILL.md) and its four references.
 
 ![Detailed workflow](assets/deep-re-audit-workflow.png)
 
@@ -56,7 +56,7 @@ Each post-repair comparison records exactly one outcome:
 | `NO_PROGRESS` | Repeated equivalent attempts produce no material improvement or discriminating evidence |
 | `INCONCLUSIVE` | Evidence, coverage, measurement, or intervention fidelity is insufficient |
 
-`RESOLVED` alone does not mean `FIXED`: authoritative absorption and scope-appropriate verification must also hold. After `NO_PROGRESS`, freeze the failed path and inspect a plausible under-explored cause. Reopen it only with material new evidence, changed conditions, or a corrected oracle. Do not disguise an unresolved failure by renaming it.
+`RESOLVED` alone does not mean `FIXED`: authoritative absorption and scope-appropriate verification must also hold. After `NO_PROGRESS`, freeze the failed path; allow at most one evidenced pivot for the unresolved obligation within the shared budget. Reopen it only with material new evidence, changed conditions, or a corrected oracle and remaining budget. Do not disguise an unresolved failure by renaming it.
 
 ## 7. Issue a scoped decision and stop
 
@@ -71,7 +71,7 @@ Apply this precedence to each named requested claim:
 
 Positive decisions are `CANONICAL DESIGN BASELINE`, `IMPLEMENTATION VERIFIED`, `PRODUCTION-EQUIVALENT VERIFIED`, or `PRODUCTION VERIFIED`. Only one applies to the same claim. A design result must not substitute for requested production verification.
 
-Stop when the requested decision is supportable, remaining items cannot change it, and limitations are explicit. Assign residual risks and nonmaterial backlog without manufacturing certainty.
+Stop immediately when applicable gates pass, remaining items cannot change the requested decision, and limitations are explicit. Do not search unrelated components or pursue optional improvements. Default maximum: three post-repair rounds across findings and agents, with tighter host/user limits taking precedence; a larger finite limit requires explicit user authorization. Read-only audits do not repair. If budget, missing evidence/authority, or lack of progress prevents closure, stop with the applicable nonpositive verdict. Assign residual risks and already observed nonmaterial backlog without manufacturing certainty.
 
 ## What the reader receives
 

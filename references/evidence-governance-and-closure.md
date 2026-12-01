@@ -191,7 +191,7 @@ For large corpora record:
 
 Sampling must identify the selection rule and residual risk. A sampled audit cannot silently become an exhaustive-coverage claim. For BWA, record whether graph expansion was complete, risk-bounded, sampled, truncated, or blocked by out-of-scope/unknown dependencies; `PARTIAL` or `SAMPLED` topology cannot support an exhaustive no-propagation claim.
 
-Track material areas repeatedly changed versus materially under-explored areas. If progress remains within the noise floor or the same hypothesis/change class fails repeatedly, declare `NO_PROGRESS` for that path and inspect the highest-risk blind spot. Do not rotate components performatively; exploration must be tied to a plausible unresolved causal path.
+Track material areas repeatedly changed versus materially under-explored areas. If progress remains within the noise floor or the same hypothesis/change class fails repeatedly, declare `NO_PROGRESS` for that path. Under §13, permit at most one evidenced pivot for the same unresolved obligation, within budget; otherwise stop that path. Do not rotate components performatively or broaden the audit.
 
 ### 8A. Re-Audit Outcome Evidence Tests
 
@@ -244,13 +244,18 @@ A material post-freeze change should identify:
 
 Re-audit the affected dependency cone, not the entire system by reflex.
 
-## 13. Objective Stop Rule
+## 13. Objective Stop Rule — Finite, Scope-Locked Audit
 
-Stop when:
+This section governs termination in every mode. At entry, freeze the requested claim, scope, verification basis, mandatory acceptance obligations, and available time/tool/cost budget. A missing mandatory obligation is a limitation or blocker, not permission to invent an easier gate. Correct an erroneous gate only with traceable authoritative evidence and preserve the change record.
 
-- the requested decision is supportable;
-- remaining open items cannot change that decision; and
-- limitations are explicit.
+- Perform the initial three passes once on one registry. Bound discovery by the frozen scope and available budget. Follow dependencies only when evidence or a credible concrete mechanism shows a material effect on the original claim, including remote causal paths; preserve unknown/out-of-scope boundaries. Do not start a second independent audit or expand to unrelated components merely because another possible weakness exists.
+- A repair candidate must identify an applicable violated requirement or mandatory obligation, location, credible preconditions/mechanism, impact, and a proportionate correction. A speculative concern may motivate bounded verification of a material gate, but not an unsupported mutation. MINOR and ENHANCEMENT findings are nonblocking backlog unless explicitly requested; do not actively hunt or fix them in a material-only audit. Material risk acceptance remains governed by §17; never silently accept a MAJOR or BLOCKER.
+- Default maximum: three post-repair rounds per audit, across all findings and agents, plus the initial audit. One round may contain independent minimal repair sets with separate attribution/verification; freeze its worklist at entry and count each new intervention/retry cycle as a new round. Read-only or unauthorized repair modes execute zero repair rounds. Apply a tighter user/host limit first; a higher finite round limit requires explicit user authorization. Track rounds and remaining budget in the existing audit record, not a new subsystem. No resets via new agents, sessions, renamed findings, or graph rebuilds. Do not begin work beyond the remaining budget.
+- After each authorized round, verify the original obligations, relevant integration/regression tests and actual changed dependency boundaries (core §14). Reuse compatible evidence; do not repeat full passes by reflex. Continue only for a material unresolved obligation with credible new evidence or a specific justified next repair, observable progress or a bounded discriminating hypothesis, and budget/authority remaining. After `NO_PROGRESS`, at most one evidenced pivot for that obligation is allowed within the shared limit; if it cannot discriminate or make progress, stop that path. Do not manufacture progress by relabeling or rotating components. If no eligible material work remains, stop.
+
+**Successful stop:** As soon as all applicable acceptance gates for the requested claim are satisfied, remaining items cannot change that decision, and limitations are explicit, issue the existing positive verdict under §13A. Do not run an extra discovery pass, reopen settled findings without material invalidation, perform optional cleanup, or append new recommendations. Retain already observed nonmaterial items as concise backlog only when useful. A genuinely material invalidation observed before the final verdict must be handled under the same scope and budget.
+
+**Unsuccessful stop:** If time/tool/cost/round budget is exhausted, authorization or mandatory evidence is missing, or no justified material progress is possible, stop execution and issue the applicable existing `REJECTED`, `BASELINE_BLOCKED`, or `NOT VERIFIED` verdict under §13A for the original claim. A partial result may be reported as a separately scoped subordinate claim, not as full closure. State the limiting reason, remaining material obligations and known residual risk. Never claim a positive verdict merely because the loop stopped. A further audit requires a separate authorized request, not automatic continuation.
 
 For full design closure, require:
 
@@ -264,7 +269,7 @@ For full design closure, require:
 - residual risks have owner/status;
 - unproven runtime behavior is marked NOT VERIFIED.
 
-Move nonmaterial improvements to backlog.
+Move already observed nonmaterial improvements to backlog without additional discovery or repair. Do not require the absence of every theoretical defect to close the requested claim.
 
 ### 13A. Audit Decision Precedence
 

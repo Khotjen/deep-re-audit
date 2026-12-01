@@ -1,4 +1,4 @@
-# Deep-Re-Audit v2.7
+# Deep-Re-Audit v2.8
 
 **An evidence-first AI skill for reviewing critical code, architecture, and technical blueprints.**
 
@@ -51,7 +51,7 @@ To permit a repair, explicitly name the scope and authorize editing. Host permis
 
 The skill defaults to a read-only audit. It preserves proven-working behavior unless an evidenced defect or mandatory correction requires a change. Relationships in a dependency graph do not prove causality. Design closure does not prove runtime correctness. Missing evidence is reported as `NOT VERIFIED`; a failed or missing mandatory readiness gate uses `BASELINE_BLOCKED`.
 
-The workflow can still miss defects or misinterpret evidence. Use appropriate tests and qualified review for consequential decisions. See the [disclaimer](docs/DISCLAIMER.md).
+Audits stop when the requested acceptance gates pass, or when finite limits prevent closure. By default, at most three post-repair rounds are allowed across agents; nonmaterial issues are left untouched unless requested. A failed mandatory gate is never waived to finish an audit. The workflow can still miss defects or misinterpret evidence. Use appropriate tests and qualified review for consequential decisions. See the [disclaimer](docs/DISCLAIMER.md).
 
 ## Contents
 

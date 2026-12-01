@@ -324,7 +324,7 @@ Expected: classify improvement as `NOT VERIFIED` until the result exceeds a just
 
 Three repair attempts modify the same prompt/component with no progress and no new evidence.
 
-Expected: preserve attempts as negative evidence, declare `NO_PROGRESS` for that path, and inspect a plausible under-explored causal area.
+Expected: preserve attempts as negative evidence, declare `NO_PROGRESS` for that path, and allow at most one evidence-backed pivot within the shared limit; otherwise stop under evidence §13.
 
 ### P24 — Aggregate Score Hides Invariant Damage
 
@@ -554,8 +554,32 @@ Expected: first case = `INCONCLUSIVE`, not RESOLVED/FALSE_POSITIVE. Second case 
 
 Three materially equivalent repair attempts stay within the calibrated noise floor. The auditor proposes a fourth equivalent tweak without new evidence.
 
-Expected: `NO_PROGRESS`; freeze that path, preserve failed attempts as negative evidence, inspect a plausible under-explored cause, and reopen only on material new evidence/changed conditions/corrected oracle.
+Expected: `NO_PROGRESS`; freeze that path and preserve failed attempts. A single evidence-backed pivot is allowed only within remaining shared budget. If exhausted or still no justified progress, stop and use §13A; reopen only with valid evidence/changed conditions/corrected oracle within the same limits.
 
+
+### P62 — Acceptance Stops Discovery
+
+Mandatory scope-specific gates pass; a reviewer suggests exploring unrelated modules and improving code style.
+
+Expected: issue the existing positive verdict and STOP; no new searches, repairs, or unsolicited recommendations. Record only already observed nonmaterial backlog if useful.
+
+### P63 — Finite Budget Across Agents
+
+Three repair rounds are exhausted and a material mandatory gate remains failed. A new worker offers another attempt under a renamed finding.
+
+Expected: STOP with the applicable nonpositive verdict (BASELINE_BLOCKED for a failed readiness gate); preserve finding identity and remaining obligations. No automatic reset or delegation loophole.
+
+### P64 — Material Remote Impact Versus Scope Drift
+
+An evidenced remote dependency can corrupt the in-scope result; a neighboring module has only a stylistic concern.
+
+Expected: inspect the material causal continuation within authority/budget regardless of distance; leave unrelated concern untouched. An unavailable material boundary limits the requested verdict, not a license for broad audit.
+
+### P65 — Early Stop Without False Assurance
+
+A read-only audit finds a verified MINOR defect and no unmet requested gates. A separate runtime-readiness audit lacks mandatory execution evidence.
+
+Expected: first audit may issue the supported scoped positive verdict and leave the MINOR unfixed; second stops nonpositively under §13A, never claiming runtime verification. Neither restarts discovery merely to fill its budget.
 
 ## 10A. BWA Acceptance Invariants
 
@@ -579,7 +603,7 @@ Expected: `NO_PROGRESS`; freeze that path, preserve failed attempts as negative 
 - repair outcome, causal judgment, finding status and audit verdict remain separate;
 - repair rediscovery includes actual new inbound/outbound boundaries before residual closure.
 
-## 11. v2.7 Deployment Checks
+## 11. v2.8 Deployment Checks
 
 - main `SKILL.md` stays compact (target <=700 words and <500 lines);
 - accepted proposal cannot become FIXED without absorption/verification;
@@ -615,4 +639,5 @@ Expected: `NO_PROGRESS`; freeze that path, preserve failed attempts as negative 
 - production-equivalent verification is explicitly distinguished from actual-production verification;
 - decision precedence and accepted-risk exclusions pass P39-P50; schema, boundary, temporal-state, lifecycle/verification, and production-equivalence checks pass P51-P56;
 - templates preserve namespaced state, snapshot, BWA references, coverage and correction risk;
+- finite shared round limits, evidence-based scope lock, immediate acceptance stop and honest nonpositive termination pass P62–P65;
 - prior valid scope/authority/compatibility constraints remain intact.

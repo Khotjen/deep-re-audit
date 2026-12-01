@@ -10,7 +10,7 @@ Record the audited object, objective, reviewed files/versions, excluded or unava
 
 Before analysis, record the exact input versions or digests and use a stable snapshot where available. Recheck the authoritative target identity/version before issuing a verdict and immediately before an authorized write; a recorded hash alone is not a lock. Use an atomic expected-version check for replacement where supported. If the target changed, reconcile the changes, invalidate only affected evidence, and re-audit the affected dependency cone before claiming the current target is verified. Preserve unrelated concurrent edits; do not overwrite a version conflict. If stability or a write guard cannot be established, disclose the limitation and keep affected current-state claims `NOT VERIFIED`; do not present a pre-write check as an atomic guarantee. For intended audit corrections, record the new version and verify that revised snapshot.
 
-Do not infer completeness from the number of files supplied. Identify expected-but-missing artifacts separately.
+Freeze the requested objective, claim, acceptance obligations and finite audit budget under evidence §13. Outside the reviewed scope, follow only evidenced or credible material causal continuations needed to decide the original claim; record a boundary if inspection is unauthorized or unavailable. Incidental unrelated issues do not start new audit tasks. Do not infer completeness from the number of files supplied. Identify expected-but-missing artifacts separately.
 
 **Consistency does not prove completeness.** Derive expected obligations from actors, invariants, lifecycle states, failure modes, data flows, external dependencies, and stated goals; flag material requirements that are absent even when all supplied documents agree.
 
@@ -341,12 +341,12 @@ Classify each post-repair result with exactly one `re_audit_outcome`, without re
 - `NEW_DEFECT` — a distinct defect with a different violated rule/mechanism or closure obligation is discovered and is not evidenced as caused by the repair. Create/link a new finding only when the core §1A split criteria are met.
 - `SECONDARY_EFFECT` — a materially adverse effect is evidenced as introduced or exposed by the repair/change. Link it to the repair attempt and correction risk; do not count it as successful convergence.
 - `FALSE_POSITIVE` — the original candidate finding/causal claim is disproved by adequate evidence, corrected oracle, or invalidated observation. Preserve the historical record; do not apply a repair to make the false signal disappear.
-- `NO_PROGRESS` — repeated attempts in the same hypothesis/change class produce no decision-relevant improvement beyond the applicable noise floor or no new discriminating evidence. Freeze that path and inspect a plausible under-explored cause; do not repeat the same change class without a valid reopen condition.
+- `NO_PROGRESS` — repeated attempts in the same hypothesis/change class produce no decision-relevant improvement beyond the applicable noise floor or no new discriminating evidence. Freeze that path; permit at most one evidence-backed pivot for the same unresolved obligation within the finite budget under evidence §13. Otherwise stop that path and apply the decision gates; do not repeat the same change class without a valid reopen condition.
 - `INCONCLUSIVE` — evidence, intervention fidelity, coverage, or measurement is insufficient to choose another outcome.
 
 `RESOLVED` does not by itself mean `finding_status=FIXED`; canonical absorption and requested-scope verification still apply. `SAME_DEFECT`, `SECONDARY_EFFECT`, `NO_PROGRESS`, and `INCONCLUSIVE` cannot be reported as convergence. Evidence governance §8A defines the admission tests for these labels.
 
-Where removal is authorized and evidence supports it, identify obsolete fallbacks, duplicate validation, dead guards, redundant retries, unused abstractions, and expired compatibility shims introduced by earlier repairs. Remove them only as a separate, attributable change with regression evidence; otherwise record them as bounded follow-up work.
+Do not launch a cleanup search after repair. Remove obsolete fallbacks, duplicate validation, dead guards, redundant retries, unused abstractions, or expired compatibility shims only if already evidenced as materially affecting the requested decision, authorized, and regression-verified, or separately requested. Otherwise leave them untouched.
 
 ## 15. Determinism and Implementer Test
 
